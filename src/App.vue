@@ -10,8 +10,7 @@ import LibraryRegistrationForm from './components/LibraryRegistrationForm.vue'
   </header>
 
   <main>
-    <LibraryRegistrationForm />
-    <!-- <JSONLab /> -->
+    <router-view />
   </main>
 </template>
 
