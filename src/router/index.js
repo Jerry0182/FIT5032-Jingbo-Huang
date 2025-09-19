@@ -4,6 +4,7 @@ import AboutView from '../View/AboutView.vue'
 import FirebaseSigninView from '../View/FirebaseSigninView.vue'
 import FirebaseRegisterView from '../View/FirebaseRegisterView.vue'
 import LogoutView from '../View/LogoutView.vue'
+import AddBookView from '../View/AddBookView.vue'
 
 const routes = [
   {
@@ -30,6 +31,11 @@ const routes = [
     path: '/logout',
     name: 'Logout',
     component: LogoutView
+  },
+  {
+    path: '/addbook',
+    name: 'AddBook',
+    component: AddBookView
   }
 ]
 
