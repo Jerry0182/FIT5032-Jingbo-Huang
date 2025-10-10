@@ -19,9 +19,7 @@
 
 <script>
 import { ref } from 'vue';
-import db from '../firebase/init.js';
-import { collection, addDoc } from 'firebase/firestore';
-
+import axios from 'axios';
 import BookList from '../components/BookList.vue';
 
 export default {
@@ -37,15 +35,19 @@ export default {
           return;
         }
 
-        await addDoc(collection(db, 'books'), {
+        const response = await axios.post('https://us-central1-fit5032-wk7-80896.cloudfunctions.net/addBook', {
           isbn: isbnNumber,
           name: name.value
         });
-        isbn.value = '';
-        name.value = '';
-        alert('Book added successfully!');
+        
+        if (response.data.success) {
+          isbn.value = '';
+          name.value = '';
+          alert('Book added successfully!');
+        }
       } catch (error) {
         console.error('Error adding book: ', error);
+        alert('Error adding book: ' + error.message);
       }
     }
 
